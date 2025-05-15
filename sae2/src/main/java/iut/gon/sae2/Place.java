@@ -1,3 +1,5 @@
+import iut.gon.sae2.entity.Monster;
+
 import java.util.*;
 
 /**

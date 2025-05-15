@@ -1,4 +1,4 @@
-import java.util.*;
+package iut.gon.sae2.spell;
 
 /**
  * 

@@ -1,6 +1,6 @@
 package iut.gon.sae2;
 
-import java.util.*;
+import iut.gon.sae2.entity.Entity;
 
 /**
  * 

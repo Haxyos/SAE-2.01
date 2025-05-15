@@ -1,5 +1,5 @@
 
-import java.util.*;
+import iut.gon.sae2.spell.Spell;
 
 /**
  * 
