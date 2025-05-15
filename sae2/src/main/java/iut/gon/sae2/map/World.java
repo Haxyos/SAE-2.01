@@ -10,40 +10,44 @@ import iut.gon.sae2.*;
 public class World {
 
 
-    private String name;
-    public HashMap<Place, HashMap<Path, Place>> cache;
+    private String name; // the name of the world
+    public HashMap<Place, HashMap<Path, Place>> cache; // a list of different places and all the places that are linked to others
 	
     /**
-     * Default constructor
+     * Default constructor for a world
      */
     public World() {
     	this.name = "";
     	this.cache = new HashMap<Place, HashMap<Path, Place>>();
     }
 
-
+    //constructor with a name
+    public World(String name) {
+    	this.name = name;
+    	this.cache = new HashMap<Place, HashMap<Path, Place>>();
+    }
 
     /**
      * @param place
+     * @brief put a new Place in the list of places
      */
     public void addPlace(Place place) {
         cache.put(place, null);
     }
 
+    //getter and setter for name
     public String getName() {
 		return name;
 	}
-
-
 
 	public void setName(String name) {
 		this.name = name;
 	}
 
 
-
 	/**
      * @param path
+     * @brief allows you to put a path between 2 locations in the list
      */
     public void addPath(Path path) {
         Place place1 = path.firstPlace;
@@ -51,10 +55,14 @@ public class World {
         HashMap<Path, Place> chemin = new HashMap<Path, Place>();
         chemin.put(path, place2);
         cache.put(place1, chemin);
+        chemin.clear();
+        chemin.put(path, place1);
+        cache.put(place2, chemin);
     }
 
     /**
      * @param name
+     * @brief
      */
     public Place getPlaceFromName(String name) {
     	Place place = new Place();
@@ -89,13 +97,4 @@ public class World {
         }
         return null;
     }
-    public static void main(String args[]) {
-    	World newWorld = new World();
-    	newWorld.addPlace(new Place());
-    	newWorld.addPlace(new Place());
-    	newWorld.addPlace(new Place());
-    	newWorld.addPlace(new Place());
-    	newWorld.getPlaceFromName(null);
-    }
-
 }

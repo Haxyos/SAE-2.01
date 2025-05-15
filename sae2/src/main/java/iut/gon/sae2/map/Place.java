@@ -21,7 +21,7 @@ public class Place {
     /**
      * Default constructor
      */
-    public Place(World world) {
+    public Place() {
     	this.id = 0;
     	this.name = "";
     	this.monster = null;
@@ -29,10 +29,18 @@ public class Place {
     	this.isEnd = false;
     	this.isStart = false;
     	this.isDefeat = false;
-    	this.world = world;
+    	this.world = null;
     }
 
-    public Place(int id, String name,String description, boolean isEnd, boolean isStart, boolean isDefeat, World world) {
+    public World getWorld() {
+		return world;
+	}
+
+	public void setWorld(World world) {
+		this.world = world;
+	}
+
+	public Place(int id, String name,String description, boolean isEnd, boolean isStart, boolean isDefeat, World world) {
     	this.id = id;
     	this.name = name;
     	this.monster = null;
