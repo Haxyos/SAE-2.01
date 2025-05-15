@@ -50,11 +50,8 @@ public class World {
         Place place1 = path.firstPlace;
         Place place2 = path.secondePlace;
         HashMap<Path, Place> chemin = new HashMap<Path, Place>();
-        chemin.put(path, place2);
-        cache.put(place1, chemin);
-        chemin.clear();
-        chemin.put(path, place1);
-        cache.put(place2, chemin);
+        cache.computeIfAbsent(place1, k -> new HashMap<>()).put(path, place2);
+        cache.computeIfAbsent(place2, k -> new HashMap<>()).put(path, place1);
     }
 
     /**

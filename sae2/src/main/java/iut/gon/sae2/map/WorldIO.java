@@ -7,6 +7,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Scanner;
 
+import iut.gon.sae2.entity.Monster;
+
 public class WorldIO {
 
 	public static void saveWorld(World w, File f) throws IOException {
@@ -57,8 +59,30 @@ public class WorldIO {
 		JSONObject object = new JSONObject();
 		object.parse();
 		world.setName(object.getString("world"));
-		Place place = new Place(world);
-		place.setId(object.getNumber());
+		for(int i = 0; i < object.getJSONArray().size(); i++) {
+			Place place = new Place(world);
+			place.setId(object.getNumber("id"));
+			place.setName(object.getString("name"));
+			place.setDescription(object.getString("description"));
+			if(object.getJSONObject() != null) {
+				Monster monster = new Monster(object.getString("name"));
+				monster.setCurrentHP(object.getNumber("hp"));
+				monster.setArmor(object.getNumber("armor"));
+				monster.setAttack(object.getNumber("attack"));
+				place.setMonster(monster);
+			}
+			else {
+				place.setMonster(null);
+			}
+			place.setEnd(object.getBoolean("end"));
+			place.setStart(object.getBoolean("start"));
+			place.setDefeat(object.getBoolean("defeat"));
+			world.cache.put(place, null);
+		}
+		for (int i = 0; i < object.getJSONArray().size(); i++) {
+			
+		}
+		
 		return world;
 	}
 }

@@ -125,13 +125,18 @@ public class Place {
 		this.isDefeat = isDefeat;
 	}
 
+	@Override
+	public String toString() {
+		return ""+this.id;
+	}
+	
 	/**
      * @return
      */
     public List<Place> getAdjacentsPlace() {
     	ArrayList<Place> listePlaceAdj = new ArrayList<Place>();
     	HashMap<Path, Place> mapPlace = world.cache.get(this);
-    	for (Path key: mapPlace.keySet()) {
+    	for (Path key : mapPlace.keySet()) {
     		listePlaceAdj.add(mapPlace.get(key));
     	}
     	return listePlaceAdj;
