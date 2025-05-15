@@ -14,7 +14,10 @@ public class Path {
     /**
      * Default constructor
      */
-    public Path(Place firstPlace, Place secondPlace, int lenght) throws UnknownPlaceException{
+    public Path(World w, Place firstPlace, Place secondPlace, int lenght) throws UnknownPlaceException{
+    	if (w.cache.containsKey(firstPlace) == false || w.cache.containsKey(secondPlace) == false) {
+    		throw new UnknownPlaceException();
+    	}
     	this.firstPlace = firstPlace;
     	this.secondePlace = secondPlace;
     	this.lenght = lenght;
