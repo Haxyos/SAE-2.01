@@ -68,7 +68,7 @@ public class Place {
     	this.isDefeat = isDefeat;
     }
     
-    
+
     public int getId() {
 		return id;
 	}

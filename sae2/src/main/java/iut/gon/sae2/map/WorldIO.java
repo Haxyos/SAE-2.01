@@ -1,9 +1,11 @@
 package iut.gon.sae2.map;
 
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Scanner;
 
 public class WorldIO {
 
@@ -32,9 +34,9 @@ public class WorldIO {
 		writer.write(chaineSuite);
 
 		for (Place p : w.cache.keySet()) {
-			if (p.getPaths() != null) {
+			if (p.getPaths() != null){
 				for (Path pa : p.getPaths().keySet()) {
-					String path = "{\"firstPlace\"," + pa.firstPlace + ", \n\"secondPlace\" : " + pa.secondePlace
+					String path = "{\"firstPlace\"," + pa.firstPlace.getId() + ", \n\"secondPlace\" : " + pa.secondePlace.getId()
 							+ ",\n\"distance\" : " + pa.lenght + "\n}\n";
 					writer.write(path);
 				}
@@ -45,7 +47,18 @@ public class WorldIO {
 		writer.close();
 	}
 
-	public static void loadWorld(InputStream input) {
-
+	public static World loadWorld(InputStream input) throws IOException {
+		World world = new World();
+		String chaine = "";
+		int content;
+		while((content = input.read()) != -1) {
+			chaine = chaine +(char)content;
+		}
+		JSONObject object = new JSONObject();
+		object.parse();
+		world.setName(object.getString("world"));
+		Place place = new Place(world);
+		place.setId(object.getNumber());
+		return world;
 	}
 }
