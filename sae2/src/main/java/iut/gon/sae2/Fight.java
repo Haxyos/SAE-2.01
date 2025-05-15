@@ -7,36 +7,56 @@ import java.util.*;
  */
 public class Fight {
 
-    /**
-     * Default constructor
-     */
-    public Fight() {
+     private final Player player;
+     private final Monster monster;
+     
+    public Fight( Player player ,Monster monster ) {
+    	this.player = player;
+    	this.monster = monster;
     }
 
-    /**
-     * 
-     */
-    private Player {readOnly} player;
-
-    /**
-     * 
-     */
-    private Monster {readOnly} monster;
+  
 
     /**
      * @param spell 
      * @return
      */
     public Entity turn(Spell spell) {
-        // TODO implement here
-        return null;
+    	if(spell == null) {
+    		player.attack(monster);
+    	}else {
+    		 if (player.getcurrentMana() >= spell.getCost()) {
+                 player.castSpell(spell, monster);
+
+                 if (spell.isSelfSpell()) {
+                     spell.apply(player);
+                     player.addEffect(spell);
+                 } else {
+                     spell.apply(monster);
+                     monster.addEffect(spell);
+                 }
+             } else {
+                 //quand il y a pas assez de mana
+                 player.attack(monster);
+             }
+    	}
+    	if (monster.isDead()) return player;
+    	monster.attack(player);
+    	if (player.isDead()) return monster;
+    	return null;
+        
     }
 
     /**
      * @return
      */
     public Entity newTurn() {
-        // TODO implement here
+    	player.applyActiveEffects();
+        monster.applyActiveEffects();
+
+        if (player.isDead()) return monster;
+        if (monster.isDead()) return player;
+
         return null;
     }
 
