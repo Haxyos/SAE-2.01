@@ -36,10 +36,6 @@ public class Player extends Entity {
 		return currentMana;
 	}
 
-	public void manaLost(int cost) {
-		this.currentMana -= cost;
-	}
-
     public void manaGain(int gain) {
         this.currentMana += gain;
     }

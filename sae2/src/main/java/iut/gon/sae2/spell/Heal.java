@@ -17,7 +17,6 @@ public class Heal extends Spell {
 	}
 
 
-	@Override
 	public void applyEffect(Entity on) {
 		int newHP = Math.min(on.getCurrentHP() + amount, on.getMaximumHP());
         on.setCurrentHP(newHP);

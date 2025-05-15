@@ -28,7 +28,7 @@ public class Shield extends Spell {
 
 
 
-	@Override
+
 	public void applyEffect(Entity on) {
 		int armor = on.getArmor();
 		on.setArmor(armor+amount);
