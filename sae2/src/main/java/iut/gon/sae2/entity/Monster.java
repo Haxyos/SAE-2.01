@@ -26,7 +26,7 @@ public class Monster extends Entity {
      * Default constructor
      */
     public Monster(String name) {
-        super(0, 0, 0, 0, null);
+        super(0, 0, 0, 0, new ArrayList<>());
         this.name = name;
     }
 
@@ -45,15 +45,30 @@ public class Monster extends Entity {
         monster.setMaximumHP(hp);
         monster.setArmor(armor);
         monster.setAttack(attack);
-        monster.effects = new ArrayList<>(); // Initialisation de la liste des effets
 
     }
         /**
          * @return
          */
     public String asJSON() {
-        // TODO implement here
-        return "";
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("HP", currentHP);
+        json.put("Armor", armor);
+        json.put("Attack", attack);
+        return  json.toString();
     }
+
+    @Override
+    public String toString() {
+        return "Monster: " + name + '\'' +
+                "HP: [" + currentHP +
+                "/" + maximumHP + "]" +
+                ", ARM: " + armor +
+                ", ATT: " + attack +
+                ", [" + effects +
+                ']';
+    }
+
 
 }
