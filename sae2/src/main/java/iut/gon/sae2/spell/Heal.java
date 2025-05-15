@@ -1,15 +1,16 @@
+package iut.gon.sae2.spell;
 
-import iut.gon.sae2.spell.Spell;
+import iut.gon.sae2.entity.Entity;
 
 /**
  * 
  */
-public class Poison extends Spell {
+public class Heal extends Spell {
 
     /**
      * Default constructor
      */
-    public Poison() {
+    public Heal() {
     }
 
     /**
@@ -22,4 +23,8 @@ public class Poison extends Spell {
      */
     public abstract boolean isSelfSpell();
 
+    @Override
+    public boolean isSpecificEffect() {
+        return false;
+    }
 }

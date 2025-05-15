@@ -1,6 +1,8 @@
-package iut.gon.sae2;
+package iut.gon.sae2.spell;
 
 
+
+import iut.gon.sae2.entity.Entity;
 
 import java.util.*;
 
@@ -23,12 +25,10 @@ public abstract class Spell {
     	this.cost = cost;
     	
     }
-    
- 
 
 
 
-	public boolean apply(Entity on) {
+    public boolean apply(Entity on) {
         if(on == null) {
         	return false;
         }
@@ -64,6 +64,8 @@ public abstract class Spell {
     public void reset() {
         nbTurnLeft = duration;
     }
+
+    public abstract boolean isSpecificEffect();
     
     
 

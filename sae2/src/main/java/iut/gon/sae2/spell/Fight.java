@@ -1,6 +1,8 @@
-package iut.gon.sae2;
+package iut.gon.sae2.spell;
 
 import iut.gon.sae2.entity.Entity;
+import iut.gon.sae2.entity.Monster;
+import iut.gon.sae2.entity.Player;
 
 /**
  * 
@@ -25,15 +27,15 @@ public class Fight {
     	if(spell == null) {
     		player.attack(monster);
     	}else {
-    		 if (player.getcurrentMana() >= spell.getCost()) {
+    		 if (player.getCurrentMana() >= spell.getCost()) {
                  player.castSpell(spell, monster);
 
                  if (spell.isSelfSpell()) {
                      spell.apply(player);
-                     player.addEffect(spell);
+                     player.addEffects(spell);
                  } else {
                      spell.apply(monster);
-                     monster.addEffect(spell);
+                     monster.addEffects(spell);
                  }
              } else {
                  //quand il y a pas assez de mana
