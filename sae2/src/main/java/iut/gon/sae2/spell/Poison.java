@@ -26,7 +26,9 @@ public class Poison extends Spell {
     }
 
 	public Poison() {
-		super(4, 20, 25);
+		this.duration = 4;
+		this.amount = 20;
+		this.cost = 25;
 		
 	}
 

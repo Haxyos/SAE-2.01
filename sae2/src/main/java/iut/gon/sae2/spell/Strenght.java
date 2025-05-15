@@ -12,7 +12,9 @@ public class Strenght extends Spell {
 
 
     public Strenght() {
-		super(1, 20, 30);
+		this.duration = 1;
+		this.amount = 20;
+		this.cost = 30;
 	}
 
 	

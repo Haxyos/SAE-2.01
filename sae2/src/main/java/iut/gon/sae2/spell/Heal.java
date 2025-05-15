@@ -8,12 +8,15 @@ import iut.gon.sae2.entity.Player;
  */
 public class Heal extends Spell {
 
- 
 
 
 
-    public Heal() {
-		super(4, 10, 30);
+
+	public Heal() {
+		this.duration = 4;
+		this.nbTurnLeft = 4;
+		this.amount = 10;
+		this.cost = 30;
 	}
 
 

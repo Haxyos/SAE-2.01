@@ -13,8 +13,9 @@ public class Shield extends Spell {
     
 
     public Shield() {
-		super(3, 10, 25);
-		// TODO Auto-generated constructor stub
+		this.duration = 3;
+		this.amount = 10;
+		this.cost = 25;
 	}
 
 

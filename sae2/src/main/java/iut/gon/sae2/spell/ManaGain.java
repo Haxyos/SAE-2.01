@@ -13,7 +13,9 @@ public class ManaGain extends Spell {
 
 
     public ManaGain() {
-		super(4, 20, 30);
+		this.duration = 4;
+		this.amount = 20;
+		this.cost = 30;
 	}
 
 
