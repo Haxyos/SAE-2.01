@@ -40,7 +40,11 @@ public class Strenght extends Spell {
 		on.setAttack(attack+amount);
 		
 	}
-
+	
+	 @Override
+	    public String getName() {
+	        return "Strenght";
+	    }
     
    
 }

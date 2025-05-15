@@ -44,6 +44,10 @@ public class Shield extends Spell {
 		
 		
 	}
-
+	
+	 @Override
+	    public String getName() {
+	        return "Shield";
+	    }
     
 }

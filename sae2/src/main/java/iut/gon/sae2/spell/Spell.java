@@ -91,6 +91,8 @@ public abstract class Spell {
         return cost;
     }
     
+    
+    public abstract String getName();
 
 
 

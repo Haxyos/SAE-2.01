@@ -38,10 +38,15 @@ public class Poison extends Spell {
      */
 	@Override
 	public void applyEffect(Entity on) {
-		int newHP = on.getCurrentHP() - amount;
-        on.setCurrentHP(Math.max(0, newHP)); // éviter les HP négatifs
+		int damage = amount;
+        int newHP = Math.max(0, on.getCurrentHP() - damage);
+        on.setCurrentHP(newHP);
 		
 	}
-
+	
+	 @Override
+	    public String getName() {
+	        return "Poison";
+	    }
    
 }

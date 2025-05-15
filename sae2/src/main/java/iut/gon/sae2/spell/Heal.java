@@ -45,4 +45,10 @@ public class Heal extends Spell {
 		
 		return true;
 	}
+	
+	
+	 @Override
+	    public String getName() {
+	        return "Heal";
+	    }
 }

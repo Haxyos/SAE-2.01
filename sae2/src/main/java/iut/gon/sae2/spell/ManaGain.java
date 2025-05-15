@@ -39,10 +39,13 @@ public class ManaGain extends Spell {
      */
 	public void applyEffect(Entity on) {
 		 Player player = (Player) on;
-		    int newMana = Math.min(player.getCurrentMana() + amount, player.getMaximumMana());
-		    player.manaGain(newMana);
+		 int manaToAdd = Math.min(amount, player.getMaximumMana() - player.getCurrentMana());
+		 player.manaGain(manaToAdd);
 		
 	}
-
+	 @Override
+	    public String getName() {
+	        return "ManaGain";
+	    }
  
 }

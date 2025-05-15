@@ -20,6 +20,8 @@ public class Fight {
     	createMonsterFromJSON(new JSONObject(), monster);
 
     }
+    
+   
 
   
 
