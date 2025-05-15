@@ -8,7 +8,7 @@ import iut.gon.sae2.entity.Player;
 import static iut.gon.sae2.entity.Monster.createMonsterFromJSON;
 
 /**
- * 
+ * Gère un combat entre un joueur et un monstre, incluant les tours et les actions possibles.
  */
 public class Fight {
 
@@ -20,12 +20,16 @@ public class Fight {
     	createMonsterFromJSON(new JSONObject(), monster);
 
     }
+    
+   
 
   
 
     /**
-     * @param spell 
-     * @return
+     * Effectue un tour de combat : le joueur attaque ou lance un sort, puis le monstre attaque s'il est encore en vie.
+     *
+     * @param spell le sort que le joueur souhaite lancer, ou null pour une attaque normale
+     * @return l'entité gagnante si le combat se termine, ou null si le combat continue
      */
     public Entity turn(Spell spell) {
     	if(spell == null) {
@@ -46,7 +50,9 @@ public class Fight {
     }
 
     /**
-     * @return
+     * Applique les effets actifs des entités et vérifie l'état du combat.
+     *
+     * @return l'entité gagnante si le combat se termine, ou null si le combat continue
      */
     public Entity newTurn() {
     	player.applyActiveEffects();

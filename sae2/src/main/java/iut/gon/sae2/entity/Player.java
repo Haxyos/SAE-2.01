@@ -28,7 +28,14 @@ public class Player extends Entity {
         this.maximumMana = 100;
         this.currentMana = maximumMana;
     }
-
+    
+    
+    /**
+     * Lance un sort sur une entité cible ou sur soi-même si c'est un sort personnel.
+     *
+     * @param spell le sort à lancer
+     * @param target la cible du sort
+     */
     public void castSpell(Spell spell, Entity target) {
         currentMana -= spell.getCost();
         if(spell.isSelfSpell()) {
@@ -40,23 +47,49 @@ public class Player extends Entity {
 
     }
 
+    
+    /**
+     * Retourne le mana actuel du joueur.
+     *
+     * @return mana courant
+     */
 	public int getCurrentMana() {
 		return currentMana;
 	}
 
+	
+	/**
+	 * Augmente le mana actuel du joueur.
+	 *
+	 * @param gain la quantité de mana à ajouter
+	 */
     public void manaGain(int gain) {
         this.currentMana = Math.min(this.currentMana, maximumMana);
     }
 
+    
+    /**
+     * Retourne le mana maximum du joueur.
+     *
+     * @return mana maximum
+     */
 	public int getMaximumMana() {
 		return maximumMana;
 	}
 
 
+	/**
+	 * Retourne la liste des sorts connus par le joueur.
+	 *
+	 * @return liste des sorts
+	 */
 	public List<Spell> getSpells() {
 		return spells;
 	}
 
+	public void setSpells(List<Spell> spells) {
+		this.spells = spells;
+	}
     
 
 }

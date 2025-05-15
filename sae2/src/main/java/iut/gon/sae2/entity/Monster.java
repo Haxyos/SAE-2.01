@@ -12,7 +12,17 @@ public class Monster extends Entity {
 
     private String name;
 
-    /**
+    public String getName() {
+		return name;
+	}
+
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+
+	/**
      * Default constructor
      */
     public Monster(String name) {
@@ -20,9 +30,6 @@ public class Monster extends Entity {
         this.name = name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
 
     /**
      * @param json
