@@ -62,7 +62,7 @@ public class World {
      * @brief
      */
     public Place getPlaceFromName(String name) {
-    	Place place = new Place();
+    	Place place = new Place(this);
     	for(Place p : cache.keySet()) {
     		if(p.getName() == name) {
     			place = p;
@@ -75,7 +75,7 @@ public class World {
      * @param id
      */
     public Place getPlaceFromId(int id) {
-    	Place place = new Place();
+    	Place place = new Place(this);
     	for(Place p : cache.keySet()) {
     		if(p.getId() == id) {
     			place = p;
