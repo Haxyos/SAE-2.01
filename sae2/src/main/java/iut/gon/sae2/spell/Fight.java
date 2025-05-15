@@ -1,8 +1,11 @@
 package iut.gon.sae2.spell;
 
+import iut.gon.json.JSONObject;
 import iut.gon.sae2.entity.Entity;
 import iut.gon.sae2.entity.Monster;
 import iut.gon.sae2.entity.Player;
+
+import static iut.gon.sae2.entity.Monster.createMonsterFromJSON;
 
 /**
  * 
@@ -10,11 +13,12 @@ import iut.gon.sae2.entity.Player;
 public class Fight {
 
      private final Player player;
-     private final Monster monster;
+     private final Monster monster= new Monster("");
      
-    public Fight( Player player ,Monster monster ) {
+    public Fight( Player player ) {
     	this.player = player;
-    	this.monster = monster;
+    	createMonsterFromJSON(new JSONObject(), monster);
+
     }
 
   
