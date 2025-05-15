@@ -5,13 +5,20 @@ import iut.gon.sae2.entity.Monster;
 import iut.gon.sae2.entity.Player;
 
 /**
- * 
+ * Gère un combat entre un joueur et un monstre, incluant les tours et les actions possibles.
  */
 public class Fight {
 
      private final Player player;
      private final Monster monster;
      
+     
+     /**
+      * Crée un combat entre un joueur et un monstre.
+      *
+      * @param player le joueur
+      * @param monster le monstre
+      */
     public Fight( Player player ,Monster monster ) {
     	this.player = player;
     	this.monster = monster;
@@ -20,8 +27,10 @@ public class Fight {
   
 
     /**
-     * @param spell 
-     * @return
+     * Effectue un tour de combat : le joueur attaque ou lance un sort, puis le monstre attaque s'il est encore en vie.
+     *
+     * @param spell le sort que le joueur souhaite lancer, ou null pour une attaque normale
+     * @return l'entité gagnante si le combat se termine, ou null si le combat continue
      */
     public Entity turn(Spell spell) {
     	if(spell == null) {
@@ -42,7 +51,9 @@ public class Fight {
     }
 
     /**
-     * @return
+     * Applique les effets actifs des entités et vérifie l'état du combat.
+     *
+     * @return l'entité gagnante si le combat se termine, ou null si le combat continue
      */
     public Entity newTurn() {
     	player.applyActiveEffects();
