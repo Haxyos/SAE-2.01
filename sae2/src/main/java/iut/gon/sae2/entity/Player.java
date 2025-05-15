@@ -1,7 +1,7 @@
 package iut.gon.sae2.entity;
-import iut.gon.sae2.spell.Spell;
-
 import java.util.*;
+
+import iut.gon.sae2.spell.Spell;
 
 /**
  * 
@@ -29,5 +29,30 @@ public class Player extends Entity {
     public void castSpell(Spell spell, Entity target) {
         // TODO implement here
     }
+
+	public int getCurrentMana() {
+		return currentMana;
+	}
+
+	public void setCurrentMana(int currentMana) {
+		this.currentMana = currentMana;
+	}
+
+	public int getMaximumMana() {
+		return maximumMana;
+	}
+
+	public void setMaximumMana(int maximumMana) {
+		this.maximumMana = maximumMana;
+	}
+
+	public List<Spell> getSpells() {
+		return spells;
+	}
+
+	public void setSpells(List<Spell> spells) {
+		this.spells = spells;
+	}
+    
 
 }
