@@ -16,11 +16,12 @@ public class Place {
     private boolean isEnd;
     private boolean isStart;
     private boolean isDefeat;
-
+    private World world;
+    
     /**
      * Default constructor
      */
-    public Place() {
+    public Place(World world) {
     	this.id = 0;
     	this.name = "";
     	this.monster = null;
@@ -28,9 +29,10 @@ public class Place {
     	this.isEnd = false;
     	this.isStart = false;
     	this.isDefeat = false;
+    	this.world = world;
     }
 
-    public Place(int id, String name,String description, boolean isEnd, boolean isStart, boolean isDefeat) {
+    public Place(int id, String name,String description, boolean isEnd, boolean isStart, boolean isDefeat, World world) {
     	this.id = id;
     	this.name = name;
     	this.monster = null;
@@ -38,6 +40,7 @@ public class Place {
     	this.isEnd = isEnd;
     	this.isStart = isStart;
     	this.isDefeat = isDefeat;
+    	this.world = world;
     }
     
     public Place(int id, String name, Monster monster,String description, boolean isEnd, boolean isStart, boolean isDefeat) {
@@ -116,16 +119,20 @@ public class Place {
      * @return
      */
     public List<Place> getAdjacentsPlace() {
-        // TODO implement here
-        return null;
+    	ArrayList<Place> listePlaceAdj = new ArrayList<Place>();
+    	HashMap<Path, Place> mapPlace = world.cache.get(this);
+    	for (Path key: mapPlace.keySet()) {
+    		listePlaceAdj.add(mapPlace.get(key));
+    	}
+    	return listePlaceAdj;
     }
 
     /**
      * @return
      */
     public HashMap<Path, Place> getPlaths() {
-        // TODO implement here
-        return null;
+    	HashMap<Path, Place> chemin = world.cache.get(this);
+        return chemin;
     }
 
 }
