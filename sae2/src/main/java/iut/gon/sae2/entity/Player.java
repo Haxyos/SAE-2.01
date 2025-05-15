@@ -23,7 +23,7 @@ public class Player extends Entity {
      * Default constructor
      */
     public Player() {
-        super(100, 100, 20, 20, null);
+        super(100, 100, 20, 20, new ArrayList<>());
 
         this.maximumMana = 100;
         this.currentMana = maximumMana;
@@ -87,9 +87,6 @@ public class Player extends Entity {
 		return spells;
 	}
 
-	public void setSpells(List<Spell> spells) {
-		this.spells = spells;
-	}
     
 
 }

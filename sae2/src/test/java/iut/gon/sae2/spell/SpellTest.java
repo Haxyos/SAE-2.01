@@ -28,6 +28,11 @@ class SpellTest {
         public void applyEffect(Entity on) {
             on.setCurrentHP(Math.max(0, on.getCurrentHP() - amount));
         }
+
+        @Override
+        public String getName() {
+            return "";
+        }
     }
 
     @Test
@@ -69,5 +74,17 @@ class SpellTest {
         Spell spell = new TestSpell(3, 10, 20);
 
         assertEquals(20, spell.getCost());
+    }
+
+    @Test
+    void testGetName() {
+        Spell spell = new TestSpell(3, 10, 20) {
+            @Override
+            public String getName() {
+                return "TestSpell";
+            }
+        };
+
+        assertEquals("TestSpell", spell.getName());
     }
 }

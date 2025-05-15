@@ -19,6 +19,7 @@ class PlayerTest {
         assertEquals(20, player.getArmor());
         assertEquals(100, player.getMaximumMana());
         assertEquals(100, player.getCurrentMana());
+        assertEquals(new ArrayList<>(),player.getEffects());
         assertNotNull(player.getSpells());
         assertEquals(5, player.getSpells().size());
     }

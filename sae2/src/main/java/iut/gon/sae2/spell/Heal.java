@@ -16,9 +16,6 @@ public class Heal extends Spell {
      * Constructeur du sort Heal.
      * Durée : 4 tours, Gain de mana : 10, Coût en mana : 30.
      */
-    public Heal() {
-		super(4, 10, 30);
-
 	public Heal() {
 		this.duration = 4;
 		this.nbTurnLeft = 4;
