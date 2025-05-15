@@ -2,6 +2,7 @@ package iut.gon.sae2.map;
 
 import java.util.*;
 import iut.gon.sae2.*;
+import iut.gon.sae2.entity.Monster;
 
 /**
  * 
@@ -58,7 +59,7 @@ public class Place {
     		this.monster = null;
     	}
     	else {
-    		this.monster = new Monster();
+    		this.monster = monster;
     	}
     	this.description = description;
     	this.isEnd = isEnd;

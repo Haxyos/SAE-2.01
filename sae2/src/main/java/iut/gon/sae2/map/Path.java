@@ -1,7 +1,5 @@
 package iut.gon.sae2.map;
 
-import java.util.*;
-
 /**
  * 
  */

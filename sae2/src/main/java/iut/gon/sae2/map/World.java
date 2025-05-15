@@ -1,9 +1,6 @@
 package iut.gon.sae2.map;
 
 import java.util.*;
-import java.util.function.BiConsumer;
-
-import iut.gon.sae2.*;
 /**
  * 
  */
