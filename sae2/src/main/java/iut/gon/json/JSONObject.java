@@ -59,6 +59,19 @@ public class JSONObject {
 		return (JSONArray) obj;
 	}
 	
+	@Override
+	public String toString() {
+		String s = "";
+		for(String k : this.data.keySet()) {
+			s += k + " ";
+			Object obj = this.data.get(k);
+			s+= obj.toString() + ",";
+			
+			
+		}
+		return s;
+	}
+	
 	
 	
 	
