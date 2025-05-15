@@ -1,5 +1,4 @@
-
-import iut.gon.sae2.spell.Spell;
+package iut.gon.sae2.spell;
 
 /**
  * 
@@ -22,4 +21,8 @@ public class ManaGain extends Spell {
      */
     public abstract boolean isSelfSpell();
 
+    @Override
+    public boolean isSpecificEffect() {
+        return true;
+    }
 }
