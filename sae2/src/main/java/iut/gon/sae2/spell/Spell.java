@@ -1,5 +1,5 @@
 package iut.gon.sae2.spell;
-package iut.gon.sae2.spell;
+
 
 
 
@@ -16,14 +16,14 @@ public abstract class Spell {
 
       protected final int duration;
       protected int nbTurnLeft;
-      protected int amount;
-      protected int cost;
+      protected final int amount;
+      protected final int cost;
 	
 	
 	
-    public Spell(int duration , int nbTurnLeft , int amount , int cost ) {
+    public Spell(int duration , int amount , int cost ) {
     	this.duration = duration;
-    	this.nbTurnLeft = nbTurnLeft;
+    	this.nbTurnLeft = duration;
     	this.amount = amount;
     	this.cost = cost;
     	
@@ -43,10 +43,6 @@ public abstract class Spell {
         return true;
     }
 
-    /**
-     * @param on
-     */
-    public abstract void specificEffect(Entity on);
 
     /**
      * @return
@@ -68,7 +64,6 @@ public abstract class Spell {
         nbTurnLeft = duration;
     }
 
-    public abstract boolean isSpecificEffect();
     
     
 

@@ -1,35 +1,33 @@
 package iut.gon.sae2.spell;
 
 import iut.gon.sae2.entity.Entity;
+import iut.gon.sae2.entity.Player;
 
 /**
  * 
  */
 public class Strenght extends Spell {
 
-    /**
-     * Default constructor
-     */
+
+
+
     public Strenght() {
-        super(1, 1, 1, 1);
-    }
+		super(1, 20, 30);
+	}
 
-    /**
-     * @param on
-     */
-    public void specificEffect(Entity on) {
-
-    }
-
-    /**
-     * @return
-     */
+	
     public boolean isSelfSpell() {
         return true;
     }
 
-    @Override
-    public boolean isSpecificEffect() {
-        return false;
-    }
+
+	@Override
+	public void applyEffect(Entity on) {
+		int attack = on.getAttack();
+		on.setAttack(attack+amount);
+		
+	}
+
+    
+   
 }

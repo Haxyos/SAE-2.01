@@ -1,28 +1,40 @@
 package iut.gon.sae2.spell;
 
+import iut.gon.sae2.entity.Entity;
+import iut.gon.sae2.entity.Player;
+
 /**
  * 
  */
 public class Shield extends Spell {
 
-    /**
-     * Default constructor
-     */
+
+
+    
+
     public Shield() {
-    }
+		super(3, 10, 25);
+		// TODO Auto-generated constructor stub
+	}
 
-    /**
-     * @param on
-     */
-    public abstract void specificEffect(Entity on);
 
-    /**
+
+	/**
      * @return
      */
-    public abstract boolean isSelfSpell();
+    public boolean isSelfSpell() {
+		return true;
+	}
 
-    @Override
-    public boolean isSpecificEffect() {
-        return false;
-    }
+
+
+	@Override
+	public void applyEffect(Entity on) {
+		int armor = on.getArmor();
+		on.setArmor(armor+amount);
+		
+		
+	}
+
+    
 }

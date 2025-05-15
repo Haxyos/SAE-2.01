@@ -51,32 +51,11 @@ public class Player extends Entity {
      * @param target
      */
     public void castSpell(Spell spell, Entity target) {
-        // TODO implement here
+    	currentMana -= spell.getCost();  // Consommer du mana
+        spell.reset();
     }
 
-	public int getCurrentMana() {
-		return currentMana;
-	}
-
-	public void setCurrentMana(int currentMana) {
-		this.currentMana = currentMana;
-	}
-
-	public int getMaximumMana() {
-		return maximumMana;
-	}
-
-	public void setMaximumMana(int maximumMana) {
-		this.maximumMana = maximumMana;
-	}
-
-	public List<Spell> getSpells() {
-		return spells;
-	}
-
-	public void setSpells(List<Spell> spells) {
-		this.spells = spells;
-	}
+	
     
 
 }
