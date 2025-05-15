@@ -9,15 +9,18 @@ import iut.gon.sae2.entity.Player;
  */
 public class Heal extends Spell {
 
- 
+
 
 
 	/**
      * Constructeur du sort Heal.
      * Durée : 4 tours, Gain de mana : 10, Coût en mana : 30.
      */
-    public Heal() {
-		super(4, 10, 30);
+	public Heal() {
+		this.duration = 4;
+		this.nbTurnLeft = 4;
+		this.amount = 10;
+		this.cost = 30;
 	}
 
 

@@ -16,8 +16,9 @@ public class Shield extends Spell {
      * Durée : 3 tours, Gain d'armure : 10, Coût en mana : 25.
      */
     public Shield() {
-		super(3, 10, 25);
-		
+		this.duration = 3;
+		this.amount = 10;
+		this.cost = 25;
 	}
 
 

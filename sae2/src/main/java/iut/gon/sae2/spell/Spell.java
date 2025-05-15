@@ -14,28 +14,11 @@ import iut.gon.sae2.entity.Entity;
  */
 public abstract class Spell {
 
-    protected final int duration;
+    protected int duration;
     protected int nbTurnLeft;
-    protected final int amount;
-    protected final int cost;
+    protected int amount;
+    protected int cost;
 
-
-
-    public Spell(int duration , int amount , int cost ) {
-        this.duration = duration;
-        this.nbTurnLeft = duration;
-        this.amount = amount;
-        this.cost = cost;
-
-    }
-
-    /**
-     * Applique l'effet du sort sur une entité cible si possible.
-     * Le sort est appliqué uniquement s'il reste des tours de durée.
-     *
-     * @param on l'entité sur laquelle appliquer le sort
-     * @return true si le sort a été appliqué, false sinon (entité nulle ou sort expiré)
-     */
 
     public boolean apply(Entity on) {
         if(on == null) {

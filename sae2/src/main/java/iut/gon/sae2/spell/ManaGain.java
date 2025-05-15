@@ -17,7 +17,9 @@ public class ManaGain extends Spell {
      * Durée : 4 tours, Gain de mana : 20, Coût en mana : 30.
      */
     public ManaGain() {
-		super(4, 20, 30);
+		this.duration = 4;
+		this.amount = 20;
+		this.cost = 30;
 	}
 
 

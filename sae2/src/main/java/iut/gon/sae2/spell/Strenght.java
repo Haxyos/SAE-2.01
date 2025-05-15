@@ -15,7 +15,9 @@ public class Strenght extends Spell {
      * Durée : 1 tour, Bonus d'attaque : 20, Coût en mana : 30.
      */
     public Strenght() {
-		super(1, 20, 30);
+		this.duration = 1;
+		this.amount = 20;
+		this.cost = 30;
 	}
 
 	

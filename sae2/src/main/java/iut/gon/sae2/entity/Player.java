@@ -1,7 +1,7 @@
 package iut.gon.sae2.entity;
 import java.util.*;
 
-import iut.gon.sae2.spell.Spell;
+import iut.gon.sae2.spell.*;
 
 /**
  * 
@@ -10,15 +10,23 @@ public class Player extends Entity {
 
     private int currentMana;
     private final int maximumMana;
-    private List<Spell> spells;
+    private final List<Spell> spells = Arrays.asList(
+            new Heal(),
+            new Poison(),
+            new ManaGain(),
+            new Strenght(),
+            new Shield()
+
+    );
 
     /**
      * Default constructor
      */
     public Player() {
-        super(100, 100, 20, 20, null);
+        super(100, 100, 20, 20, new ArrayList<>());
 
         this.maximumMana = 100;
+        this.currentMana = maximumMana;
     }
     
     
@@ -56,7 +64,7 @@ public class Player extends Entity {
 	 * @param gain la quantité de mana à ajouter
 	 */
     public void manaGain(int gain) {
-        this.currentMana += gain;
+        this.currentMana = Math.min(this.currentMana, maximumMana);
     }
 
     
@@ -79,15 +87,6 @@ public class Player extends Entity {
 		return spells;
 	}
 
-	
-	/**
-	 * Définit la liste des sorts connus par le joueur.
-	 *
-	 * @param spells nouvelle liste des sorts
-	 */
-	public void setSpells(List<Spell> spells) {
-		this.spells = spells;
-	}
     
 
 }

@@ -925,6 +925,8 @@
 2025-05-15 13:55:00,629 [Worker-89: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory \\CALEBASSE\die241\Documents\semestre2\sae2.01\groupe05-dt-lr-bl-dw\sae2\src\test\resources
 2025-05-15 13:56:02,411 [Worker-86: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory \\CALEBASSE\die241\Documents\semestre2\sae2.01\groupe05-dt-lr-bl-dw\sae2\src\main\resources
 2025-05-15 13:56:02,416 [Worker-86: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory \\CALEBASSE\die241\Documents\semestre2\sae2.01\groupe05-dt-lr-bl-dw\sae2\src\test\resources
+<<<<<<<<< Temporary merge branch 1
+=========
 2025-05-15 14:38:29,517 [Worker-114: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: iut.gon:sae2:0.0.1-SNAPSHOT @ \\CALEBASSE\die241\Documents\semestre2\sae2.01\groupe05-dt-lr-bl-dw\sae2\pom.xml.
 2025-05-15 14:38:29,525 [Worker-114: Building] WARN  o.a.m.r.i.DefaultArtifactDescriptorReader - 6 problems were encountered while building the effective model for org.openjfx:javafx-controls:jar:21.0.2 during dependency collection step for project (use -X to see details)
 2025-05-15 14:38:29,898 [Worker-114: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/junit/junit/4.13.1/junit-4.13.1.pom
@@ -1073,3 +1075,4 @@
 2025-05-15 16:47:52,138 [Worker-177: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory \\CALEBASSE\die241\Documents\semestre2\sae2.01\groupe05-dt-lr-bl-dw\sae2\src\test\resources
 2025-05-15 16:51:58,926 [Worker-184: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory \\CALEBASSE\die241\Documents\semestre2\sae2.01\groupe05-dt-lr-bl-dw\sae2\src\main\resources
 2025-05-15 16:51:58,931 [Worker-184: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory \\CALEBASSE\die241\Documents\semestre2\sae2.01\groupe05-dt-lr-bl-dw\sae2\src\test\resources
+>>>>>>>>> Temporary merge branch 2
