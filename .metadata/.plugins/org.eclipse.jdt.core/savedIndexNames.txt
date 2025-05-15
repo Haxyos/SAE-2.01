@@ -1,0 +1,1 @@
+INDEX VERSION 1.134+\\calebasse\die241\Documents\semestre2\sae 2.1 j1\groupe05-dt-lr-bl-dw\.metadata\.plugins\org.eclipse.jdt.core
