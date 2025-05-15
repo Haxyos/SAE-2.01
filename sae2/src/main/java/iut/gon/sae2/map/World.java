@@ -1,25 +1,24 @@
-import java.util.*;
+package iut.gon.sae2.map;
 
+import java.util.*;
+import iut.gon.sae2.*;
 /**
  * 
  */
 public class World {
 
+
+    private String name;
+    public HashMap<Place, HashMap<Path, Place>> cache;
+	
     /**
      * Default constructor
      */
     public World() {
+    	this.name = "";
     }
 
-    /**
-     * 
-     */
-    private String name;
 
-    /**
-     * 
-     */
-    public HashMap<Place HashMap<Path Place> cache;
 
     /**
      * @param place
@@ -28,7 +27,19 @@ public class World {
         // TODO implement here
     }
 
-    /**
+    public String getName() {
+		return name;
+	}
+
+
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+
+
+	/**
      * @param path
      */
     public void addPath(Path path) {
@@ -38,22 +49,24 @@ public class World {
     /**
      * @param name
      */
-    public void getPlaceFromName(String name) {
+    public Place getPlaceFromName(String name) {
         // TODO implement here
+    	return null;
     }
 
     /**
      * @param id
      */
-    public void getPlaceFromId(int id) {
+    public Place getPlaceFromId(int id) {
         // TODO implement here
+    	return null;
     }
 
     /**
      * @param place 
      * @return
      */
-    public HashMap<Path Place> getPathsFrom(Place place) {
+    public HashMap<Path, Place> getPathsFrom(Place place) {
         // TODO implement here
         return null;
     }
