@@ -1,6 +1,6 @@
 package iut.gon.sae2.spell;
 
-import iut.gon.json.JSONObject;
+import iut.gon.sae2.json.JSONObject;
 import iut.gon.sae2.entity.Entity;
 import iut.gon.sae2.entity.Monster;
 import iut.gon.sae2.entity.Player;

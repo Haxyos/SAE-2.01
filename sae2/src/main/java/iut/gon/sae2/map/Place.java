@@ -2,25 +2,26 @@ package iut.gon.sae2.map;
 
 import java.util.*;
 import iut.gon.sae2.*;
+import iut.gon.sae2.Exception.UnknownPlaceException;
 import iut.gon.sae2.entity.Monster;
 
 /**
- * 
+ * Classe représentant un lieu dans le monde.
  */
 public class Place {
 
-  
-    private int id;
-    private String name;
-    private Monster monster;
-    private String description;
-    private boolean isEnd;
-    private boolean isStart;
-    private boolean isDefeat;
-    private World world;
-    
+    private int id; // Identifiant unique du lieu
+    private String name; // Nom du lieu
+    private Monster monster; // Monstre présent dans le lieu (peut être null)
+    private String description; // Description du lieu
+    private boolean isEnd; // Indique si le lieu est une fin
+    private boolean isStart; // Indique si le lieu est un point de départ
+    private boolean isDefeat; // Indique si le lieu est une défaite
+    private World world; // Monde auquel appartient le lieu
+
     /**
-     * Default constructor
+     * Constructeur par défaut.
+     * @param w Le monde auquel appartient le lieu.
      */
     
     public Place(World w) {
@@ -129,9 +130,10 @@ public class Place {
 	public String toString() {
 		return ""+this.id;
 	}
-	
-	/**
-     * @return
+
+    /**
+     * Récupère les lieux adjacents à ce lieu.
+     * @return Une liste des lieux adjacents.
      */
     public List<Place> getAdjacentsPlace() {
     	ArrayList<Place> listePlaceAdj = new ArrayList<Place>();
@@ -143,11 +145,24 @@ public class Place {
     }
 
     /**
-     * @return
+     * Récupère les chemins associés à ce lieu.
+     * @return Une map des chemins et des lieux adjacents.
      */
     public HashMap<Path, Place> getPaths() {
     	HashMap<Path, Place> chemin = world.cache.get(this);
         return chemin;
+    }
+
+    /**
+     * Ajoute un chemin entre ce lieu et un autre lieu.
+     * @param destination Le lieu de destination.
+     * @param distance La distance entre les deux lieux.
+     */
+    public void addPath(Place destination, int distance) {
+        Path path = new Path(this, destination, distance);
+        if (this.world != null) {
+            this.world.addPath(path);
+        }
     }
 
 }

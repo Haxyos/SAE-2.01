@@ -2,37 +2,39 @@ package iut.gon.sae2.map;
 
 import java.util.*;
 /**
- * 
+ * Classe représentant un monde contenant des lieux et des chemins entre eux.
  */
 public class World {
 
+    private String name; // Nom du monde
+    public HashMap<Place, HashMap<Path, Place>> cache; // Stocke les lieux et leurs chemins associés
 
-    private String name; // the name of the world
-    public HashMap<Place, HashMap<Path, Place>> cache; // a list of different places and all the places that are linked to others
-	
     /**
-     * Default constructor for a world
+     * Constructeur par défaut pour un monde.
      */
     public World() {
     	this.name = "";
     	this.cache = new HashMap<Place, HashMap<Path, Place>>();
     }
 
-    //constructor with a name
+    /**
+     * Constructeur avec un nom pour le monde.
+     * @param name Nom du monde.
+     */
     public World(String name) {
     	this.name = name;
     	this.cache = new HashMap<Place, HashMap<Path, Place>>();
     }
 
     /**
-     * @param place
-     * @brief put a new Place in the list of places
+     * Ajoute un lieu au monde.
+     * @param place Le lieu à ajouter.
      */
     public void addPlace(Place place) {
         cache.put(place, null);
     }
 
-    //getter and setter for name
+    // Getter et setter pour le nom du monde
     public String getName() {
 		return name;
 	}
@@ -41,10 +43,9 @@ public class World {
 		this.name = name;
 	}
 
-
-	/**
-     * @param path
-     * @brief allows you to put a path between 2 locations in the list
+    /**
+     * Ajoute un chemin entre deux lieux.
+     * @param path Le chemin à ajouter.
      */
     public void addPath(Path path) {
         Place place1 = path.firstPlace;
@@ -55,8 +56,9 @@ public class World {
     }
 
     /**
-     * @param name
-     * @brief
+     * Récupère un lieu par son nom.
+     * @param name Nom du lieu.
+     * @return Le lieu correspondant ou null s'il n'existe pas.
      */
     public Place getPlaceFromName(String name) {
     	Place place = new Place(this);
@@ -82,8 +84,23 @@ public class World {
     }
 
     /**
-     * @param place 
-     * @return
+     * Récupère un lieu par son identifiant.
+     * @param id L'identifiant du lieu.
+     * @return Le lieu correspondant ou null s'il n'existe pas.
+     */
+    public Place getPlaceById(int id) {
+        for (Place place : cache.keySet()) {
+            if (place.getId() == id) {
+                return place;
+            }
+        }
+        return null; // Retourne null si aucun lieu avec cet ID n'est trouvé
+    }
+
+    /**
+     * Récupère les chemins associés à un lieu donné.
+     * @param place Le lieu pour lequel récupérer les chemins.
+     * @return Une map des chemins et des lieux adjacents.
      */
     public HashMap<Path, Place> getPathsFrom(Place place) {
         if (cache.containsKey(place) == true) {

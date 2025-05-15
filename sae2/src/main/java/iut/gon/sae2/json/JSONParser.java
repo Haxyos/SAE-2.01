@@ -1,4 +1,4 @@
-package iut.gon.json;
+package iut.gon.sae2.json;
 
 public class JSONParser {
 

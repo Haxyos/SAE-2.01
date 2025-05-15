@@ -1,10 +1,6 @@
 package iut.gon.sae2.map;
 
-import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.*;
-
-import java.io.File;
 
 import org.junit.jupiter.api.Test;
 
@@ -23,9 +19,9 @@ class PathTest {
 		w.addPlace(place2);
 		w.addPlace(place3);
 		w.addPlace(place4);
-		Path path = new Path(w, place1, place2, 0);
-		Path path2 = new Path(w, place1, place3, 2);
-		Path path3 = new Path(w, place4, place2, 5);
+		Path path = new Path(place1, place2, 0);
+		Path path2 = new Path(place1, place3, 2);
+		Path path3 = new Path(place4, place2, 5);
 		assertEquals(path.lenght, 0);
 		assertEquals(path.firstPlace, place1);
 		assertEquals(path.secondePlace, place2);
@@ -48,7 +44,7 @@ class PathTest {
 		w.addPlace(place2);
 		w.addPlace(place3);
 		assertThrows(UnknownPlaceException.class, ()->{
-			new Path(w, place1, place4, 0);
+			new Path(place1, place4, 0);
 		});
 	}
 

@@ -1,12 +1,11 @@
 package iut.gon.sae2.map;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
 
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import org.junit.jupiter.api.Test;
 
 import iut.gon.sae2.Exception.UnknownPlaceException;
 
@@ -27,11 +26,11 @@ public class PlaceTest {
 		world.cache.put(place, null);
 		world.cache.put(place2, null);
 		world.cache.put(place3, null);
-		world.addPath(new Path(world, place, place2, 4));
-		world.addPath(new Path(world, place, place3, 7));
+		world.addPath(new Path(place, place2, 4));
+		world.addPath(new Path(place, place3, 7));
 		ArrayList<Place> liste = new ArrayList<Place>();
-		liste.add(place2);
 		liste.add(place3);
+		liste.add(place2);
 		assertEquals(place.getAdjacentsPlace(), liste);
 	}
 }

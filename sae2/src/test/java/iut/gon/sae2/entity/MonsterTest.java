@@ -1,6 +1,6 @@
 package iut.gon.sae2.entity;
 
-import iut.gon.json.JSONObject;
+import iut.gon.sae2.json.JSONObject;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

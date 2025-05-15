@@ -1,4 +1,4 @@
-package iut.gon.json;
+package iut.gon.sae2.json;
 
 import java.util.HashMap;
 
@@ -71,8 +71,8 @@ public class JSONObject {
 		}
 		return s;
 	}
-	
-	
-	
-	
+
+
+	public void parse() {
+	}
 }

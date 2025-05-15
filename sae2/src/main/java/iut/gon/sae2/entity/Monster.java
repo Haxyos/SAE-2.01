@@ -1,5 +1,5 @@
 package iut.gon.sae2.entity;
-import iut.gon.json.JSONObject;
+import iut.gon.sae2.json.JSONObject;
 import iut.gon.sae2.spell.Spell;
 
 import java.util.ArrayList;
@@ -36,15 +36,15 @@ public class Monster extends Entity {
      */
     public static void createMonsterFromJSON(JSONObject json, Monster monster) {
         String name = json.getString("name");
-        int hp = json.getNumber("HP").intValue();
-        int armor = json.getNumber("Armor").intValue();
-        int attack = json.getNumber("Attack").intValue();
+        Number hp = json.getNumber("HP");
+        Number armor = json.getNumber("Armor");
+        Number attack = json.getNumber("Attack");
 
         monster.setName(name);
-        monster.setCurrentHP(hp);
-        monster.setMaximumHP(hp);
-        monster.setArmor(armor);
-        monster.setAttack(attack);
+        monster.setCurrentHP((Integer) hp);
+        monster.setMaximumHP((Integer) hp);
+        monster.setArmor((Integer) armor);
+        monster.setAttack((Integer) attack);
 
     }
         /**

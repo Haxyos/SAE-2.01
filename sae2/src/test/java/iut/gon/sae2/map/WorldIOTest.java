@@ -18,9 +18,9 @@ class WorldIOTest {
 		w.addPlace(place1);
 		w.addPlace(place2);
 		w.addPlace(place3);
-		w.addPath(new Path(w,place1,place2,0));
-		w.addPath(new Path(w,place2,place3,0));
-		w.addPath(new Path(w,place3,place1,0));
+		w.addPath(new Path(place1,place2,0));
+		w.addPath(new Path(place2,place3,0));
+		w.addPath(new Path(place3,place1,0));
 		File f = new File("test.txt");
 		WorldIO.saveWorld(w, f);
 	}

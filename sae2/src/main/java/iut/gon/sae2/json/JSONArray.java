@@ -1,4 +1,4 @@
-package iut.gon.json;
+package iut.gon.sae2.json;
 
 import java.util.ArrayList;
 
@@ -59,7 +59,8 @@ public class JSONArray {
 		return (JSONArray) obj;
 	}
 	
-	
-	
+	public int size() {
+	    return this.data.size();
+	}
 	
 }
