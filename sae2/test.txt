@@ -1,1 +1,45 @@
-World : {"world","places":
+{
+"world":,
+ "places": [
+{
+"id" : 0, 
+"name" : , 
+"description" : , 
+"monster" : null,
+ "end" : false, 
+"start" : false, 
+"defeat"false
+},
+{
+"id" : 0, 
+"name" : , 
+"description" : , 
+"monster" : null,
+ "end" : false, 
+"start" : false, 
+"defeat"false
+},
+{
+"id" : 0, 
+"name" : , 
+"description" : , 
+"monster" : null,
+ "end" : false, 
+"start" : false, 
+"defeat"false
+},
+], "paths" : [
+{"firstPlace",0, 
+"secondPlace" : 0,
+"distance" : 0
+}
+{"firstPlace",0, 
+"secondPlace" : 0,
+"distance" : 0
+}
+{"firstPlace",0, 
+"secondPlace" : 0,
+"distance" : 0
+}
+]
+}

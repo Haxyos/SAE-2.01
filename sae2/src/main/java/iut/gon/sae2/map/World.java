@@ -50,11 +50,8 @@ public class World {
         Place place1 = path.firstPlace;
         Place place2 = path.secondePlace;
         HashMap<Path, Place> chemin = new HashMap<Path, Place>();
-        chemin.put(path, place2);
-        cache.put(place1, chemin);
-        chemin.clear();
-        chemin.put(path, place1);
-        cache.put(place2, chemin);
+        cache.computeIfAbsent(place1, k -> new HashMap<>()).put(path, place2);
+        cache.computeIfAbsent(place2, k -> new HashMap<>()).put(path, place1);
     }
 
     /**
@@ -62,7 +59,7 @@ public class World {
      * @brief
      */
     public Place getPlaceFromName(String name) {
-    	Place place = new Place();
+    	Place place = new Place(this);
     	for(Place p : cache.keySet()) {
     		if(p.getName() == name) {
     			place = p;
@@ -75,7 +72,7 @@ public class World {
      * @param id
      */
     public Place getPlaceFromId(int id) {
-    	Place place = new Place();
+    	Place place = new Place(this);
     	for(Place p : cache.keySet()) {
     		if(p.getId() == id) {
     			place = p;

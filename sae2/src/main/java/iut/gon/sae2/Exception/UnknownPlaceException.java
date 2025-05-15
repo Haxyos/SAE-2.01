@@ -1,4 +1,4 @@
-package iut.gon.sae2.map;
+package iut.gon.sae2.Exception;
 
 
 
