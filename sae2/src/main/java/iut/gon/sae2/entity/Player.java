@@ -11,11 +11,12 @@ public class Player extends Entity {
     private int currentMana;
     private final int maximumMana;
     private final List<Spell> spells = Arrays.asList(
-            new ManaGain(),
             new Heal(),
             new Poison(),
-            new Shield(),
-            new Strenght()
+            new ManaGain(),
+            new Strenght(),
+            new Shield()
+
     );
 
     /**

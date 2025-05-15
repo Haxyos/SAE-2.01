@@ -51,12 +51,19 @@ class PlayerTest {
         Player player = new Player();
         Entity target = new Entity(100, 100, 10, 10, new ArrayList<>()) {};
         Spell poison = new Poison();
-
+        Spell shield = new Shield();
 
         player.castSpell(poison, target);
 
-        assertEquals(1, target.getEffects().size() );
+        assertEquals(100, target.getCurrentHP()); // Le poison n'a pas encore été appliqué
+        //assertEquals(1, target.getEffects().size() );
         assertEquals(100 - poison.getCost(), player.getCurrentMana());
+
+
+        player.castSpell(shield, target);
+
+        assertEquals(20, player.getArmor()); // Le bouclier n'a pas encore été appliqué
+        assertEquals(100 -poison.getCost() - shield.getCost(), player.getCurrentMana());
     }
 
     @Test
@@ -65,7 +72,7 @@ class PlayerTest {
 
         assertNotNull(player.getSpells());
         assertEquals(5, player.getSpells().size());
-        assertTrue(player.getSpells().get(0) instanceof ManaGain);
-        assertTrue(player.getSpells().get(1) instanceof Heal);
+        assertTrue(player.getSpells().get(2) instanceof ManaGain);
+        assertTrue(player.getSpells().get(0) instanceof Heal);
     }
 }

@@ -21,7 +21,6 @@ public abstract class Spell {
 
 
     public boolean apply(Entity on) {
-        System.out.println("ok");
         if(on == null) {
             return false;
         }
