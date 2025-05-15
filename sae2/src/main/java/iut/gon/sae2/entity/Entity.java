@@ -86,13 +86,4 @@ public abstract class Entity {
         return currentHP <= 0;
     }
 
-    public void applyActiveEffects() {
-        for (Spell effect : effects) {
-            if(effect.isSpecificEffect()) {
-                effect.specificEffect(this);
-            }
-            effect.apply(this);
-        }
-    }
-
 }

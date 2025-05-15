@@ -1,6 +1,4 @@
 package iut.gon.sae2.spell;
-package iut.gon.sae2.spell;
-
 
 
 import iut.gon.sae2.entity.Entity;
@@ -46,15 +44,19 @@ public abstract class Spell {
     /**
      * @param on
      */
-    public abstract void specificEffect(Entity on);
-
+    public void applyEffect() {
+        for (Spell effect : effects) {
+            if(effect.isSpecificEffect()) {
+                effect.specificEffect(this);
+            }
+            effect.apply(this);
+        }
+    }
     /**
      * @return
      */
     public abstract boolean isSelfSpell();
-    
-    
-    public abstract void applyEffect(Entity on);
+
 
     public int getNbTurnLeft() {
         return nbTurnLeft;
@@ -67,8 +69,6 @@ public abstract class Spell {
     public void reset() {
         nbTurnLeft = duration;
     }
-
-    public abstract boolean isSpecificEffect();
     
     
 
