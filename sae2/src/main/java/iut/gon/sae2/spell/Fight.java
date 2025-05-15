@@ -29,14 +29,6 @@ public class Fight {
     	}else {
     		 if (player.getCurrentMana() >= spell.getCost()) {
                  player.castSpell(spell, monster);
-
-                 if (spell.isSelfSpell()) {
-                     spell.apply(player);
-                     player.addEffects(spell);
-                 } else {
-                     spell.apply(monster);
-                     monster.addEffects(spell);
-                 }
              } else {
                  //quand il y a pas assez de mana
                  player.attack(monster);

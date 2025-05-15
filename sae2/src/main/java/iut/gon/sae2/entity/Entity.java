@@ -69,7 +69,8 @@ public abstract class Entity {
      * @param other
      */
     public void attack(Entity other) {
-        other.currentHP -= this.attack - other.armor;
+    	int damage = Math.max(1, this.attack - other.armor);
+        other.currentHP -= damage;
     }
 
     /**
@@ -84,6 +85,21 @@ public abstract class Entity {
      */
     public boolean isDead() {
         return currentHP <= 0;
+    }
+
+    public void applyActiveEffects() {
+    	Iterator<Spell> iterator = effects.iterator();
+        while (iterator.hasNext()) {
+            Spell effect = iterator.next();
+            
+            if (effect.getNbTurnLeft() > 0) {
+                effect.apply(this);
+            }
+
+            if (effect.getNbTurnLeft() <= 0) {
+                iterator.remove(); // Retirer les effets expirés
+            }
+        }
     }
 
 }
