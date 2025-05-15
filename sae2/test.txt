@@ -1,1 +1,33 @@
-World : {"world","places":
+{
+"world":,
+ "places": [
+{
+"id" : 0, 
+"name" : , 
+"description" : , 
+"monster" : null,
+ "end" : false, 
+"start" : false, 
+"defeat"false
+},
+{
+"id" : 0, 
+"name" : , 
+"description" : , 
+"monster" : null,
+ "end" : false, 
+"start" : false, 
+"defeat"false
+},
+{
+"id" : 0, 
+"name" : , 
+"description" : , 
+"monster" : null,
+ "end" : false, 
+"start" : false, 
+"defeat"false
+},
+], "paths" : [
+]
+}

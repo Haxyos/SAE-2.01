@@ -22,6 +22,7 @@ public class Place {
     /**
      * Default constructor
      */
+    
     public Place() {
     	this.id = 0;
     	this.name = "";
@@ -31,6 +32,17 @@ public class Place {
     	this.isStart = false;
     	this.isDefeat = false;
     	this.world = null;
+    }
+    
+    public Place(World w) {
+    	this.id = 0;
+    	this.name = "";
+    	this.monster = null;
+    	this.description = "";
+    	this.isEnd = false;
+    	this.isStart = false;
+    	this.isDefeat = false;
+    	this.world = w;
     }
 
     public World getWorld() {
@@ -139,7 +151,7 @@ public class Place {
     /**
      * @return
      */
-    public HashMap<Path, Place> getPlaths() {
+    public HashMap<Path, Place> getPaths() {
     	HashMap<Path, Place> chemin = world.cache.get(this);
         return chemin;
     }

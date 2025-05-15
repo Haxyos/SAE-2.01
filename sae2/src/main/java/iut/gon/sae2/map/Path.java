@@ -1,5 +1,7 @@
 package iut.gon.sae2.map;
 
+import iut.gon.sae2.Exception.UnknownPlaceException;
+
 /**
  * 
  */
